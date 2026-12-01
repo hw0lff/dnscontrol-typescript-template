@@ -18,7 +18,7 @@ _check-zones-dir    := "zone-cache"
 _ctl                := "dnscontrol"
 
 _log_level          := "-v log_level=" + env_var_or_default("DNS_LOG", "info")
-_conf-js            := "output/esbuild/dnsconfig.js"
+_conf-js            := "output/swc/dnsconfig.js"
 _creds-json         := "src/creds.json"
 _creds              := " --creds " + _creds-json
 _conf               := " --config " + _conf-js
@@ -144,7 +144,8 @@ setup:
 # run all typescript build steps
 [group('typescript')]
 build: _check_setup tsc
-    node build.mjs
+    esbuild ./output/tsc/dnsconfig.js --bundle --outfile=./output/esbuild/dnsconfig.js
+    swc --config-file swcrc.json ./output/esbuild/dnsconfig.js -o {{ _conf-js }}
 
 # compile typescript
 [group('typescript')]

@@ -1,14 +1,15 @@
 {
+    "$schema": "https://github.com/SchemaStore/schemastore/raw/refs/heads/master/src/schemas/json/tsconfig.json",
     "compilerOptions": {
-        "target": "ES5",
+        "target": "es2015",
         "module": "esnext",
         "strict": true,
         "allowJs": false,
-        "moduleResolution": "node",
         "esModuleInterop": true,
         "skipLibCheck": true,
         "forceConsistentCasingInFileNames": true,
-        "outDir": "./output/tsc"
+        "outDir": "./output/tsc",
+        "rootDir": "./src"
     },
     "include": ["src/**/*"]
 }
