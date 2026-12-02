@@ -145,7 +145,7 @@ setup:
 [group('typescript')]
 build: _check_setup tsc
     esbuild ./output/tsc/dnsconfig.js --bundle --outfile=./output/esbuild/dnsconfig.js
-    swc --config-file swcrc.json ./output/esbuild/dnsconfig.js -o {{ _conf-js }}
+    swc --config-file swcrc.json ./output/esbuild/dnsconfig.js -o ./output/swc/dnsconfig.js
 
 # compile typescript
 [group('typescript')]
